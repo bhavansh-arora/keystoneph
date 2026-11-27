@@ -339,7 +339,8 @@
         out.size.textContent = kw >= 1000 ? (kw / 1000).toFixed(1) + " MW" : Math.round(kw / 10) * 10 + " kW";
         out.co2.textContent = fmt(kwh * 0.00037) + " t";
         if (out.cta) out.cta.href = "contact.html?sector=" + type + "&spend=" + spend + "&site=" + site;
-        animate({ low: low, high: high, life: life, pct: (sec.low + sec.high) / 2 * st.k, g: 1 });
+        curSpend = spend; curPct = (sec.low + sec.high) / 2 * st.k;
+        animate({ low: low, high: high, life: life, pct: curPct, g: 1 });
       }
 
       function animate(target) {
@@ -355,6 +356,24 @@
           if (out.bars) drawBars(shown.pct, shown.g);
           if (p < 1) raf = requestAnimationFrame(step);
         })(t0);
+      }
+
+      /* year-by-year readout on hover or touch */
+      var curSpend = 0, curPct = 0, tip = $("[data-est-tip]", root);
+      if (out.bars && tip) {
+        var showTip = function (e) {
+          var r = out.bars.getBoundingClientRect(), x = Math.max(0, Math.min(r.width - 1, e.clientX - r.left));
+          var y = Math.floor(x / r.width * 25), u = curSpend * Math.pow(1.025, y), k = u * (1 - curPct);
+          tip.innerHTML = "<b>Year " + (y + 1) + "</b><span>Utility only " + money(u) + "</span><span>With Keystone " + money(k) + "</span><em>Saved " + money(u - k) + "</em>";
+          tip.hidden = false;
+          tip.style.left = Math.min(Math.max(x, 70), r.width - 70) + "px";
+          uBars.forEach(function (bar, i) { bar.style.opacity = i === y ? 1 : .45; });
+          kBars.forEach(function (bar, i) { bar.style.opacity = i === y ? 1 : .55; });
+        };
+        var hideTip = function () { tip.hidden = true; uBars.concat(kBars).forEach(function (bar) { bar.style.opacity = ""; }); };
+        out.bars.addEventListener("pointermove", showTip);
+        out.bars.addEventListener("pointerdown", showTip);
+        out.bars.addEventListener("pointerleave", hideTip);
       }
 
       root.addEventListener("input", calc);

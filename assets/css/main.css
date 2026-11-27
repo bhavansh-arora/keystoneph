@@ -429,6 +429,13 @@ html.menu-open { overflow: hidden; }
 .calc__zero b { display: block; font-family: var(--display); font-size: 1.6rem; letter-spacing: -.04em; text-transform: none; margin-bottom: 2px; }
 .calc__chart { position: relative; padding: 16px; border-radius: 18px; background: rgba(244, 239, 228, .05); border: 1px solid var(--line-l); }
 .calc__chart svg { width: 100%; height: 150px; display: block; }
+.calc__chart svg { cursor: crosshair; touch-action: pan-y; }
+.calc__chart svg rect { transition: opacity .2s; }
+.calc__tip { position: absolute; z-index: 2; top: 46px; transform: translateX(-50%); display: grid; gap: 2px; min-width: 150px; padding: 10px 12px; border-radius: 12px; background: var(--paper); color: var(--ink); font-size: .76rem; line-height: 1.35; box-shadow: var(--shadow-lg); pointer-events: none; }
+.calc__tip b { font-family: var(--mono); font-weight: 500; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sun-ink); }
+.calc__tip span { color: var(--muted); }
+.calc__tip em { font-style: normal; font-weight: 600; color: var(--forest); }
+.calc__hint { margin-top: 8px; font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--on-f-dim-2); }
 .calc__legend { display: flex; gap: 16px; align-items: center; font-size: .74rem; color: var(--on-f-dim); margin-bottom: 12px; }
 .calc__legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .lg-u { background: rgba(244, 239, 228, .28); }
